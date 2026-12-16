@@ -18,51 +18,13 @@
 
 [offers.jp](https://offers.jp/) でアカウントを作成し、スキル・職種・職歴を登録してください。登録内容が充実しているほど、マッチング精度が上がります。
 
-### 2. AI エージェントにインストール
+### 2. AI エージェントに追加
 
-**Claude Code:**
-
-```bash
-/plugin install offers-ai-harness --marketplace overflow-tm/offers-ai-harness
-```
-
-インストール後、MCP 接続が自動設定されます。接続状態は `/mcp` コマンドで確認できます。
-
-Claude Code v2.1.275 より前の版では、次の 2 行で入ります。
-
-```bash
-# マーケットプレイスを追加（初回のみ）
-/plugin marketplace add https://github.com/overflow-tm/offers-ai-harness.git
-
-# プラグインをインストール
-/plugin install offers-ai-harness@offers-ai-harness
-```
-
-<details>
-<summary>その他のツール</summary>
-
-**Codex CLI:**
-
-`$skill-installer` でインストール後、`~/.codex/config.toml` に次の MCP 接続設定を追加してください。
-
-```toml
-[mcp_servers.offers_worker]
-url = "https://mcp.offers.jp/worker"
-```
-
-認証は OAuth 2.1 + PKCE です（初回アクセス時にブラウザが開きます）。
-
-**gh skills:**
-
-```bash
-gh skills add overflow-tm/offers-ai-harness
-```
-
-</details>
+追加のしかたは [Offers AI Harness の紹介ページ](https://service.offers.jp/worker/ai-harness/) をご覧ください。
 
 ### 3. Skill を実行
 
-インストール後、AI エージェントで以下のように話しかけるだけで使えます。
+追加した後、AI エージェントで以下のように話しかけるだけで使えます。
 
 - 「自分に合う求人を探して」→ `/offers-job-match`
 - 「年収相場を教えて」→ `/offers-career-check`
@@ -156,7 +118,6 @@ MCP レスポンスの値をユーザーに表示する際は、次のいずれ�
 - 表の形式でフィールド名と値を分離する
 
 Claude 向けの指示は `skills/` の SKILL.md にだけ置きます。
-`CLAUDE.md`・`AGENTS.md`・`.claude/rules/` は、Claude の公式ディレクトリが Verified でない組織からは受け付けないため、リポジトリに置かないでください。
 
 ## ライセンス
 
